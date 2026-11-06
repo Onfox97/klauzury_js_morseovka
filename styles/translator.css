@@ -1,0 +1,28 @@
+.translator-block{
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+    
+}
+.translator-block input{
+    width: 100%;
+}
+.translator-block button{
+    width: fit-content;
+}
+.translator-block p{
+    width: 100%;    
+    background-color: white;
+    min-height: 2ch;
+}
+.translator{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+.translator-controlls{
+    display: flex;
+    flex-direction: column;
+}
