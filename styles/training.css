@@ -1,0 +1,10 @@
+.div-score{
+    display: flex;
+    flex-direction: row;
+}
+#p-correctAnwsers{
+    color: green;
+}
+#p-incorrectAnwsers{
+    color: red;
+}

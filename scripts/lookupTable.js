@@ -40,3 +40,14 @@ export const lt_textToMorse = {
 export const lt_morseToText = Object.fromEntries(
   Object.entries(lt_textToMorse).map(([key, value]) => [value, key])
 );
+
+export function GetRandomMorse(max)
+{
+  let morse = Object.keys(lt_morseToText);
+  return morse[Math.floor(Math.random()*max)];
+}
+export function GetRandomChar(max)
+{
+  let chars = Object.keys(lt_textToMorse);
+  return chars[Math.floor(Math.random()*max)];
+}

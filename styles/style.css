@@ -2,6 +2,9 @@
     --color_background : blue;
     --margins_main : 20vw;
 }
+.hidden{
+    display: none;
+}
 *{
     margin: 0;
     padding: 0;
