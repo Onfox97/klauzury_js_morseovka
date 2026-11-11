@@ -1,5 +1,6 @@
 import { lt_morseToText, lt_textToMorse } from "./lookupTable.js";
 
+
 export function TextToMorse(textToTranslate,morse_letterSeparator,morse_wordSeparator){
     let words = textToTranslate.split(" ");
 
