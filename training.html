@@ -22,6 +22,12 @@
                 <input type="checkbox" name="quiz" id="settings-type-quiz">
                 <label for="typing">NECO PSANI(??)</label>
                 <input type="checkbox" name="typing" id="settings-type-typing"> <!--nejak normalne pojmenovat!-->
+                <label for="listening">listening</label>
+                <input type="checkbox" name="listening" id="settings-type-listening">
+                <label for="toMorse">toMorse</label>
+                <input type="checkbox" name="toMorse" id="settings-type-toMorse">
+                <label for="toText">toText</label>
+                <input type="checkbox" name="toText" id="settings-type-toText">
             </div>
 
             <label for="level">LEVEL</label>
@@ -41,7 +47,16 @@
             
             <div>
                 <p id="p-question">A</p>
+                <div id="div-question-sound">
+                    <button id="button-playMorse">play sound</button>
+                </div>
+                
                 <div id="div-quiz-anwsers"></div>
+
+                <div id="div-quiz-typingAnwsers">
+                    <input type="text" id="input-quiz-typingAnwser">
+                    <button id="button-quiz-typing-submitAnwser">submit anwer</button>
+                </div>
             </div>
         </div>
 
