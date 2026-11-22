@@ -1,6 +1,7 @@
 :root{
-    --color_background : blue;
-    --margins_main : 20vw;
+    --color_background : darkblue;
+    --color_menus : blue;
+    --heigh_header: 5vh;
 }
 .hidden{
     display: none;
@@ -11,35 +12,37 @@
 }
 
 body{
-    background-color: var(--color_background);
+    background-color: var(--color_menus);
 
-    min-height: 100vh;
+    height: 100vh;
 }
 header{
+
+
+
     position: static;
     top: 0;
 
     display: flex;
     flex-direction: column;
+
+    align-items: center;
+    height: var(--vyska_header);
 }
 header h1{
-    width: 100%;
-    text-align: center;
-}
-nav{
-    position: absolute;
-    left: 0;
 
-    height: 100vh;
+    --color : blue;
+    
+    text-align: center;
     width: fit-content;
 
-    display:  flex;
-    flex-direction: column;
-}
-main{
-    margin-left: var(--margins_main);
-    margin-right: var(--margins_main);
+    transform: scale(2) translateY(25%);
+    
+    background-color: var(--color);
 
+}
+
+main{
     display: flex;
     flex-direction: column;
 
@@ -48,8 +51,33 @@ main{
 
     height: 100%;
 
+    margin-top: calc(var(--heigh_header)/2);
+
 }
 
 .content-block{
     width: 100%;
+}
+body > div{
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+}
+nav{
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    justify-content: center;
+
+    gap: 1vh;
+
+
+
+}
+main{
+    background-color: var(--color_background);
+    width: 100%;
+    height: 100%;
 }
