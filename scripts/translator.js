@@ -50,5 +50,6 @@ function Translate(){
 
     let textToTranslate = inputField_translator.value;
 
+
     outputField_translator.innerHTML = mode?MorseToText(textToTranslate,morse_letterSeparator,morse_wordSeparator):TextToMorse(textToTranslate,morse_letterSeparator,morse_wordSeparator);
 }

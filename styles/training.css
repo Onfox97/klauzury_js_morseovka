@@ -1,4 +1,6 @@
+
 .div-score{
+
     display: flex;
     flex-direction: row;
 }
@@ -7,4 +9,19 @@
 }
 #p-incorrectAnwsers{
     color: red;
+}
+
+#div-guiz-awnsers{
+    display: flex;
+}
+
+#div-settings:not(.hidden){
+    display: flex;
+    flex-direction: column;
+}
+
+.options{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
 }

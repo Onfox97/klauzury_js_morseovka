@@ -1,24 +1,13 @@
 import { GetRandomChar, GetRandomMorse, lt_morseToText, lt_textToMorse } from "./lookupTable.js";
+import { PlayMorse } from "./morseToSound.js";
+import { MorseToText, TextToMorse } from "./morseTranslator.js";
 
 const p_question = document.getElementById("p-question");
+const button_question_sound = document.getElementById("button-question-sound");
 const p_correctAnwsers = document.getElementById("p-correctAnwsers");
 const p_incorrectAnwsers = document.getElementById("p-incorrectAnwsers");
 
 //NASTAVENI
-const in_settings_level = document.getElementById("settings-level");
-in_settings_level.max = lt_morseToText.size; 
-const in_settings_quiz_dificulty = document.getElementById("settings-quiz-difficulty");
-in_settings_quiz_dificulty.max =  lt_morseToText.size;
-
-const in_settings_type_quiz = document.getElementById("settings-type-quiz");
-const in_settings_type_typing = document.getElementById("settings-type-typing");
-const in_settings_type_toMorse = document.getElementById("settings-type-toMorse");
-const in_settings_type_toText = document.getElementById("settings-type-toText");
-
-//OSTATNI,DUNNO
-
-const div_settings = document.getElementById("div-settings");
-const div_training = document.getElementById("div-training");
 
 const div_typing_anwsers = document.getElementById("div-quiz-typingAnwsers");
 const div_quiz_amwsers = document.getElementById("div-quiz-anwsers");
@@ -26,12 +15,9 @@ const div_quiz_amwsers = document.getElementById("div-quiz-anwsers");
 const button_quiz_typing_submit = document.getElementById("button-quiz-typing-submitAnwser");
 const input_quiz_typin = document.getElementById("input-quiz-typingAnwser");
 
-const button_start = document.getElementById("button-start");
-button_start.onclick = ()=>Start();
+
 
 let quizDifficulty = 3;
-let level = Object.keys(lt_morseToText).length;
-
 
 let anwsers_correct = 0;
 let anwsers_incorrect = 0;
@@ -56,9 +42,7 @@ function SubmitAnwser(anwser)
 {
     has_anwsered = true;
 
-    console.log(anwser);
-    console.log(anwser_correct);
-
+    input_quiz_typin.value = "";
     
     if(anwser == anwser_correct)
     {
@@ -80,26 +64,25 @@ function IncrementIncorrect()
     p_incorrectAnwsers.innerHTML = anwsers_incorrect;
 }
 
-async function QuestionLoop()
+async function QuestionLoop(settings)
 {
     // MakeMultipleAnwserQuiz();
 
     let valid = false;
-    console.log(in_settings_type_quiz.checked)
     do{
         switch(Math.round(Math.random()*2))
         {
             case(0):
-                if(in_settings_type_quiz.checked)
+                if(settings["form-quiz"])
                 {
-                    MakeMultipleAnwserQuiz();
+                    MakeMultipleAnwserQuiz(settings);
                     valid = true;
                 }
                 break;
             case(1):
-                if(in_settings_type_typing.checked)
+                if(settings["form-typing"])
                 {
-                    MakeTypingQuiz();
+                    MakeTypingQuiz(settings);
                     valid = true;
                 }
                 break;
@@ -109,34 +92,43 @@ async function QuestionLoop()
     has_anwsered = false;
     
     await waitUntil(()=>{return has_anwsered});
-    QuestionLoop();
+    QuestionLoop(settings);
 }
-function MakeMultipleAnwserQuiz()
+
+function MakeMultipleAnwserQuiz(settings)
 {
     let made = true;
     do{
-        if(Math.round(Math.random()) == 0)
+        switch(Math.round(Math.random()*3))
         {
-            if(!in_settings_type_toMorse.checked) continue;
-            made = false;
-            MakeMultipleAnwserQuiz_toMorse();
+            case(0):
+                if(!settings["toMorse"]) continue;
+                made = false;
+                MakeMultipleAnwserQuiz_toMorse(settings);
+                break;
+            case(1):
+                if(!settings["toText"]) continue;
+                made = false;
+                MakeMultipleAnwserQuiz_toText(settings);
+                break;
+            case(2):
+                if(!settings["listening"]) continue;
+                made = false;
+                MakeMultipleAnwserQuiz_sound(settings);
+                break;
         }
-        else
-        {
-            if(!in_settings_type_toText.checked) continue;
-            made = false;
-            MakeMultipleAnwserQuiz_toText();
-        }   
     }while(made)
 }
 
-function MakeMultipleAnwserQuiz_toMorse()
+function MakeMultipleAnwserQuiz_toMorse(settings)
 {
+    button_question_sound.classList.add("hidden");
+    p_question.classList.remove("hidden");
     div_quiz_amwsers.classList.remove("hidden");
     div_typing_anwsers.classList.add("hidden");
 
     let buttons = new Array();
-    let question = GetRandomChar(level);
+    let question = GetRandomChar(settings["level"]);
     p_question.innerHTML = question;
 
     anwser_correct =  lt_textToMorse.get(question);
@@ -145,8 +137,10 @@ function MakeMultipleAnwserQuiz_toMorse()
 
     for(let i = 0; i < quizDifficulty-1;i++)
     {
-        buttons.push(MakeAnwserButton(GetRandomMorse(level)));
+        buttons.push(MakeAnwserButton(GetRandomMorse(settings["level"])));
     }
+
+    buttons.sort(()=>0.5-Math.random());
 
     div_quiz_amwsers.innerText = "";
 
@@ -155,14 +149,17 @@ function MakeMultipleAnwserQuiz_toMorse()
         div_quiz_amwsers.appendChild(buttons[i]);
     }
 }
-function MakeMultipleAnwserQuiz_toText()
+function MakeMultipleAnwserQuiz_toText(settings)
 {
+    button_question_sound.classList.add("hidden");
+    p_question.classList.remove("hidden");
     div_quiz_amwsers.classList.remove("hidden");
     div_typing_anwsers.classList.add("hidden");
 
     let buttons = new Array();
-    let question = GetRandomMorse(level);
+    let question = GetRandomMorse(settings["level"]);
     p_question.innerHTML = question;
+
 
     anwser_correct =  lt_morseToText.get(question);
 
@@ -170,71 +167,134 @@ function MakeMultipleAnwserQuiz_toText()
 
     for(let i = 0; i < quizDifficulty-1;i++)
     {
-        buttons.push(MakeAnwserButton(GetRandomChar(level)));
+        buttons.push(MakeAnwserButton(GetRandomChar(settings["level"])));
     }
 
+    buttons.sort(()=>0.5-Math.random());
+    
+    div_quiz_amwsers.innerText = "";
+    for(let i = 0; i < buttons.length;i++)
+    {
+        div_quiz_amwsers.appendChild(buttons[i]);
+    }
+}
+function MakeMultipleAnwserQuiz_sound(settings)
+{
+    button_question_sound.classList.remove("hidden");
+    p_question.classList.add("hidden");
+
+    div_quiz_amwsers.classList.remove("hidden");
+    div_typing_anwsers.classList.add("hidden");
+
+    let buttons = new Array();
+    let question = GetRandomMorse(settings["level"]);
+
+    button_question_sound.onclick = ()=>PlayMorse(question,"/","//",60);
+
+
+    anwser_correct =  lt_morseToText.get(question);
+
+    buttons.push(MakeAnwserButton(anwser_correct));
+
+    for(let i = 0; i < quizDifficulty-1;i++)
+    {
+        buttons.push(MakeAnwserButton(GetRandomChar(settings["level"])));
+    }
+
+
+    buttons.sort(()=>0.5-Math.random());
     div_quiz_amwsers.innerText = "";
 
     for(let i = 0; i < buttons.length;i++)
     {
         div_quiz_amwsers.appendChild(buttons[i]);
     }
-}
-function MakeMultipleAnwserQuiz_sound()
-{
-    
-}
 
-function MakeTypingQuiz()
+
+}
+function MakeTypingQuiz(settings)
 {
     let made = true;
     do{
-        if(Math.round(Math.random()) == 0)
+        switch(Math.round(Math.random()*3))
         {
-            if(!in_settings_type_toMorse.checked) continue;
-            made = false;
-            MakeTypingQuiz_toMorse();
+            case(0):
+                if(!settings["toMorse"]) continue;
+                made = false;
+                MakeTypingQuiz_toMorse(settings);
+                break;
+            case(1):
+                if(!settings["toText"]) continue;
+                made = false;
+                MakeTypingQuiz_toText(settings);
+                break;
+            case(2):
+                if(!settings["listening"]) continue;
+                made = false;
+                MakeTypingQuiz_sound(settings);
+                break;
         }
-        else
-        {
-            if(!in_settings_type_toText.checked) continue;
-            made = false;
-            MakeTypingQuiz_toText();
-        }   
     }while(made)
 
     
 }
 
-function MakeTypingQuiz_toMorse()
+function MakeTypingQuiz_toMorse(settings)
 {
+    button_question_sound.classList.add("hidden");
+    p_question.classList.remove("hidden");
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.remove("hidden");
 
-    let question = GetRandomChar(level);
+    let question = GetQuestion(settings);
     p_question.innerHTML = question;
 
-    anwser_correct = lt_textToMorse.get(question);
+    anwser_correct =TextToMorse(question,"/","//");
 
     button_quiz_typing_submit.onclick = ()=>SubmitAnwser(input_quiz_typin.value);
 }
-function MakeTypingQuiz_toText()
+function GetQuestion(settings){
+    switch(settings["mode"])
+    {
+        case("char"):
+            return GetRandomChar(settings["level"]);
+        case("word"):
+            return "hello"
+        case("sentence"):
+            return "hello world"
+
+    }   
+}
+function MakeTypingQuiz_toText(settings)
 {
+    button_question_sound.classList.add("hidden");
+    p_question.classList.remove("hidden");
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.remove("hidden");
 
-    let question = GetRandomMorse(level);
+    let question = TextToMorse(GetQuestion(settings),"/","//");
     p_question.innerHTML = question;
 
-    anwser_correct = lt_morseToText.get(question);
+    anwser_correct = MorseToText(question,"/","//");
 
+    console.log(anwser_correct);
     button_quiz_typing_submit.onclick = ()=>SubmitAnwser(input_quiz_typin.value);
 }
-function MakeTypingQuiz_sound()
+function MakeTypingQuiz_sound(settings)
 {
+    button_question_sound.classList.remove("hidden");
+    p_question.classList.add("hidden");
+    div_quiz_amwsers.classList.add("hidden");
+    div_typing_anwsers.classList.remove("hidden");
 
+    let question = TextToMorse(GetQuestion(settings),"/","//");
+
+    anwser_correct = MorseToText(question,"/","//");
+
+    PlayMorse(question,"/","//",60)
+    button_question_sound.onclick = ()=>PlayMorse(question,"/","//",60);
+    button_quiz_typing_submit.onclick = ()=>SubmitAnwser(input_quiz_typin.value);
 }
-
 function MakeAnwserButton(anwser)
 {
     let button = document.createElement("button");
@@ -243,27 +303,14 @@ function MakeAnwserButton(anwser)
 
     return button;
 }
-
-function CanStart()
+export function Start(settings)
 {
-    return (in_settings_type_quiz.checked || in_settings_type_typing.checked) && (in_settings_type_toText.checked||in_settings_type_toMorse.checked);
-}
-
-function Start()
-{
-    if(!CanStart()) return;
-
-    div_settings.classList.add("hidden");
-    div_training.classList.remove("hidden");
-
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.add("hidden");
 
     // level = in_settings_level.value; //PROC KSAKRU MALEJ level DĚLÁ PROBLÉMY??!
     // ajo, vlastně se kvuli tomu nemohlo vybrat dost odpovědí, takže to neustale hledalo
-    quizDifficulty = in_settings_quiz_dificulty.value;
-    level = in_settings_level.value;
-
-    QuestionLoop();
+    QuestionLoop(settings);
 }
+
 

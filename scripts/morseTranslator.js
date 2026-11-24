@@ -22,9 +22,9 @@ function TextWordsToMorse(word,morse_letterSeparator){
     let translatedText = "";
     
     for(let i = 0 ; i < letters.length ; i++){
-        let translatedLetter = lt_textToMorse[letters[i]];
+        let translatedLetter = lt_textToMorse.get(letters[i]);
         if(translatedLetter === undefined)continue;
-        translatedText += lt_textToMorse[letters[i]];
+        translatedText += lt_textToMorse.get(letters[i]);
         translatedText += i != letters.length-1 ? morse_letterSeparator:"";
 
     }
@@ -49,7 +49,7 @@ function MorseWordsToText(word,morse_letterSeparator){
     let translatedText = "";
     
     for(let i = 0 ; i < letter.length ; i++){
-        let translatedLatter = lt_morseToText[letter[i]]; 
+        let translatedLatter = lt_morseToText.get(letter[i]); 
         translatedText += translatedLatter != undefined? translatedLatter:"";
     }
     return translatedText;

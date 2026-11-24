@@ -17,28 +17,39 @@
         </nav>
         
         <main>
-            <script src="scripts/training.js" type="module" async defer></script>
+            <script src="scripts/trainingSetup.js" type="module" async defer></script>
 
             <div id="div-settings">
-                <div>
+                <div class="options">
+                    <button id="button-mode-char">Písmena</button>
+                    <button id="button-mode-word">Slova</button>
+                    <button id="button-mode-sentence">Věty</button>
+                </div>
+                <div class="options settings-char">
                     <label for="quiz">QUIZ</label>
                     <input type="checkbox" name="quiz" id="settings-type-quiz">
                     <label for="typing">NECO PSANI(??)</label>
                     <input type="checkbox" name="typing" id="settings-type-typing"> <!--nejak normalne pojmenovat!-->
-                    <label for="listening">listening</label>
-                    <input type="checkbox" name="listening" id="settings-type-listening">
-                    <label for="toMorse">toMorse</label>
-                    <input type="checkbox" name="toMorse" id="settings-type-toMorse">
-                    <label for="toText">toText</label>
-                    <input type="checkbox" name="toText" id="settings-type-toText">
                 </div>
-
-                <label for="level">LEVEL</label>
-                <input type="number" value="1" name="level" min="1" id="settings-level">
-                <label for="quiz-difficulty">OBTÍŽNOST QUIZU</label>
-                <input type="number" value="3" name="quiz-difficulty" min="1" id="settings-quiz-difficulty">
+                <div class="options">
+                    <label for="listening">listening</label>
+                    <input type="checkbox" name="listening" id="settings-listening">
+                    <label for="toMorse">toMorse</label>
+                    <input type="checkbox" name="toMorse" id="settings-toMorse">
+                    <label for="toText">toText</label>
+                    <input type="checkbox" name="toText" id="settings-toText">
+                </div>
+                <div class="options settings-char">
+                    <label for="level">LEVEL</label>
+                    <input type="number" value="1" name="level" min="1" id="settings-level">
+                    <label for="quiz-difficulty">OBTÍŽNOST QUIZU</label>
+                    <input type="number" value="3" name="quiz-difficulty" min="1" id="settings-quiz-difficulty">
+                </div>
+                <div class="options">
+                    
+                    <button id="button-start">START</button>
+                </div>
                 
-                <button id="button-start">START</button>
             </div>
 
             <div id="div-training" class="hidden">
@@ -50,10 +61,7 @@
                 
                 <div>
                     <p id="p-question">A</p>
-                    <div id="div-question-sound">
-                        <button id="button-playMorse">play sound</button>
-                    </div>
-                    
+                    <button id="button-question-sound">play</button>
                     <div id="div-quiz-anwsers"></div>
 
                     <div id="div-quiz-typingAnwsers">
@@ -62,9 +70,6 @@
                     </div>
                 </div>
             </div>
-
-            
-            
         </main>
     </div>
     
