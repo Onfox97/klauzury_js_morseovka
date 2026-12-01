@@ -10,10 +10,23 @@
 #p-incorrectAnwsers{
     color: red;
 }
+#p-question{
+    width: 100%;
+    height: fit-content;
 
+    background-color: white;
+
+    text-align: center;
+    text-transform: uppercase;
+}
 #div-guiz-awnsers{
     display: flex;
 }
+.typingAnwsers{
+    display: flex;
+    flex-direction: column;
+}
+
 
 #div-settings:not(.hidden){
     display: flex;

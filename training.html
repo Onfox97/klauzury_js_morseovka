@@ -64,11 +64,26 @@
                     <button id="button-question-sound">play</button>
                     <div id="div-quiz-anwsers"></div>
 
-                    <div id="div-quiz-typingAnwsers">
+                    <div id="div-quiz-typingAnwsers" class="hidden typingAnwsers">
                         <input type="text" id="input-quiz-typingAnwser">
+                        <div id="div-input-typing-morse" class="hidden options">
+                            <button id="input-typing-dot">.</button>
+                            <button id="input-typing-dash">-</button>
+                            <button id="input-typing-slash">/</button>
+                            <button id="input-typing-del">del</button>
+                        </div>
                         <button id="button-quiz-typing-submitAnwser">submit anwer</button>
                     </div>
                 </div>
+
+                <button id="button-end">END</button>
+            </div>
+
+            <div id="div-stats" class="hidden">
+                <h1>STATS</h1>
+                <div><p>správně</p><p>/</p><p>kolika</p></div>
+                <canvas id="canvas_stats"></canvas>
+                <button>back</button>
             </div>
         </main>
     </div>

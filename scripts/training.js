@@ -7,15 +7,29 @@ const button_question_sound = document.getElementById("button-question-sound");
 const p_correctAnwsers = document.getElementById("p-correctAnwsers");
 const p_incorrectAnwsers = document.getElementById("p-incorrectAnwsers");
 
-//NASTAVENI
-
 const div_typing_anwsers = document.getElementById("div-quiz-typingAnwsers");
 const div_quiz_amwsers = document.getElementById("div-quiz-anwsers");
+const div_input_typing_morse = document.getElementById("div-input-typing-morse");
 
 const button_quiz_typing_submit = document.getElementById("button-quiz-typing-submitAnwser");
 const input_quiz_typin = document.getElementById("input-quiz-typingAnwser");
 
-
+document.getElementById("input-typing-dot").onclick = ()=>
+{
+    input_quiz_typin.value += ".";
+}
+document.getElementById("input-typing-dash").onclick = ()=>
+{
+    input_quiz_typin.value += "-";
+}
+document.getElementById("input-typing-slash").onclick = ()=>
+{
+    input_quiz_typin.value += "/";
+}
+document.getElementById("input-typing-del").onclick = ()=>
+{
+    input_quiz_typin.value = input_quiz_typin.value.slice(0,-1);
+}
 
 let quizDifficulty = 3;
 
@@ -25,11 +39,14 @@ let anwsers_incorrect = 0;
 let anwser_correct;
 let has_anwsered;
 
+let data_questions;
+
+let stats = {correct:{}, incorrect:{}, count:0, count_correct:0};
+
 
 
 async function waitUntil(condition) {
-  return new Promise((resolve) => {
-    const interval = setInterval(() => {
+  return new Promise((resolve) => { const interval = setInterval(() => {
       if (condition()) {
         clearInterval(interval);
         resolve();
@@ -52,6 +69,53 @@ function SubmitAnwser(anwser)
     {
         IncrementIncorrect();
     }
+
+    div_input_typing_morse.classList.remove("options");
+    div_input_typing_morse.classList.add("hidden");
+}
+
+function SubmitLongAnwser(anwser, isMorse)
+{
+    let chars_anwser_correct;
+    let chars_anwser;
+
+    if(isMorse)
+    {
+        chars_anwser_correct = anwser_correct.split("");
+        chars_anwser = MorseToText(anwser, "/", "//").split("");
+        
+    }
+    else
+    {
+        chars_anwser_correct = MorseToText(anwser_correct, "/", "//").split("");
+        chars_anwser = MorseToText(anwser,"/","//").split("");
+    }
+
+
+    for(let i = 0; i < chars_anwser_correct.length; i++)
+    {
+        let ch = chars_anwser_correct[i];
+        let target = (ch == chars_anwser[i]) ? stats.correct : stats.incorrect;
+        
+        if(ch == chars_anwser[i])
+        {
+            target = stats.correct;
+            stats.count_correct++;
+        }
+        else
+        {
+            target = stats.incorrect;
+        }
+
+        if(target[ch] == undefined)
+        {
+            target[ch] = 0;
+        }
+        target[ch]++;
+        stats.count++;
+    }
+
+    console.log(stats)
 }
 function IncrementCorrect()
 {
@@ -63,7 +127,6 @@ function IncrementIncorrect()
     anwsers_incorrect++;
     p_incorrectAnwsers.innerHTML = anwsers_incorrect;
 }
-
 async function QuestionLoop(settings)
 {
     // MakeMultipleAnwserQuiz();
@@ -178,6 +241,7 @@ function MakeMultipleAnwserQuiz_toText(settings)
         div_quiz_amwsers.appendChild(buttons[i]);
     }
 }
+
 function MakeMultipleAnwserQuiz_sound(settings)
 {
     button_question_sound.classList.remove("hidden");
@@ -185,6 +249,7 @@ function MakeMultipleAnwserQuiz_sound(settings)
 
     div_quiz_amwsers.classList.remove("hidden");
     div_typing_anwsers.classList.add("hidden");
+    div_typing_anwsers.classList.remove("typingAnwsers");
 
     let buttons = new Array();
     let question = GetRandomMorse(settings["level"]);
@@ -212,6 +277,7 @@ function MakeMultipleAnwserQuiz_sound(settings)
 
 
 }
+
 function MakeTypingQuiz(settings)
 {
     let made = true;
@@ -245,26 +311,26 @@ function MakeTypingQuiz_toMorse(settings)
     p_question.classList.remove("hidden");
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.remove("hidden");
+    div_input_typing_morse.classList.remove("hidden");
+    div_input_typing_morse.classList.add("options");
 
     let question = GetQuestion(settings);
     p_question.innerHTML = question;
 
     anwser_correct =TextToMorse(question,"/","//");
 
-    button_quiz_typing_submit.onclick = ()=>SubmitAnwser(input_quiz_typin.value);
-}
-function GetQuestion(settings){
-    switch(settings["mode"])
+    button_quiz_typing_submit.onclick = ()=>
     {
-        case("char"):
-            return GetRandomChar(settings["level"]);
-        case("word"):
-            return "hello"
-        case("sentence"):
-            return "hello world"
-
-    }   
+        SubmitLongAnwser(input_quiz_typin.value,false);
+        SubmitAnwser(input_quiz_typin.value);
+    }
 }
+
+function GetQuestion(settings){
+    if(settings["mode"] == "char") return GetRandomChar(settings["level"]);
+    return data_questions[Math.floor(Math.random() * data_questions.length)];
+}
+
 function MakeTypingQuiz_toText(settings)
 {
     button_question_sound.classList.add("hidden");
@@ -278,8 +344,13 @@ function MakeTypingQuiz_toText(settings)
     anwser_correct = MorseToText(question,"/","//");
 
     console.log(anwser_correct);
-    button_quiz_typing_submit.onclick = ()=>SubmitAnwser(input_quiz_typin.value);
+    button_quiz_typing_submit.onclick = ()=>
+    {
+        SubmitLongAnwser(input_quiz_typin.value,true);
+        SubmitAnwser(input_quiz_typin.value);
+    }
 }
+
 function MakeTypingQuiz_sound(settings)
 {
     button_question_sound.classList.remove("hidden");
@@ -293,8 +364,13 @@ function MakeTypingQuiz_sound(settings)
 
     PlayMorse(question,"/","//",60)
     button_question_sound.onclick = ()=>PlayMorse(question,"/","//",60);
-    button_quiz_typing_submit.onclick = ()=>SubmitAnwser(input_quiz_typin.value);
+    button_quiz_typing_submit.onclick = ()=>
+    {
+        SubmitLongAnwser(input_quiz_typin.value,true);
+        SubmitAnwser(input_quiz_typin.value);
+    }
 }
+
 function MakeAnwserButton(anwser)
 {
     let button = document.createElement("button");
@@ -303,14 +379,43 @@ function MakeAnwserButton(anwser)
 
     return button;
 }
-export function Start(settings)
+
+async function LoadQuestionData(settings) {
+    let a;
+    
+    switch(settings["mode"])
+    {
+        case("char"):
+            return null;
+        case("word"):
+            a = await fetch("resources/slova");
+            break;
+        case("sentence"):
+            a = await fetch("resources/vety");
+            break;
+    }
+
+    let data =  JSON.parse(await a.text());
+    return data;
+}
+
+export async function Start(settings)
 {
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.add("hidden");
 
+    div_typing_anwsers.classList.remove("typingAnwsers");
+
     // level = in_settings_level.value; //PROC KSAKRU MALEJ level DĚLÁ PROBLÉMY??!
     // ajo, vlastně se kvuli tomu nemohlo vybrat dost odpovědí, takže to neustale hledalo
+
+    data_questions = await LoadQuestionData(settings);
+    console.log(settings)
     QuestionLoop(settings);
 }
 
+export function End()
+{
+    
+}
 
