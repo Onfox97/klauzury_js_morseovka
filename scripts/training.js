@@ -1,6 +1,7 @@
 import { GetRandomChar, GetRandomMorse, lt_morseToText, lt_textToMorse } from "./lookupTable.js";
-import { PlayMorse } from "./morseToSound.js";
+import { IsPlaying, PlayMorse, StopMorse } from "./morseToSound.js";
 import { MorseToText, TextToMorse } from "./morseTranslator.js";
+import { DisplayStats } from "./statDisplay.js";
 
 const p_question = document.getElementById("p-question");
 const button_question_sound = document.getElementById("button-question-sound");
@@ -41,7 +42,9 @@ let has_anwsered;
 
 let data_questions;
 
-let stats = {correct:{}, incorrect:{}, count:0, count_correct:0};
+let question_char;
+
+let stats ;
 
 
 
@@ -53,6 +56,19 @@ async function waitUntil(condition) {
       }
     }, 100); 
   });
+}
+
+function RecordStat(ch, isCorrect)
+{
+    let target = isCorrect ? stats.correct : stats.incorrect;
+
+    if(!stats.list.includes(ch)) stats.list.push(ch);
+
+    if(target[ch] == undefined) target[ch] = 0;
+    target[ch]++;
+
+    stats.count++;
+    if(isCorrect) stats.count_correct++;
 }
 
 function SubmitAnwser(anwser)
@@ -81,14 +97,13 @@ function SubmitLongAnwser(anwser, isMorse)
 
     if(isMorse)
     {
-        chars_anwser_correct = anwser_correct.split("");
+        chars_anwser_correct = MorseToText(anwser_correct, "/", "//").split("");
         chars_anwser = MorseToText(anwser, "/", "//").split("");
-        
     }
     else
     {
-        chars_anwser_correct = MorseToText(anwser_correct, "/", "//").split("");
-        chars_anwser = MorseToText(anwser,"/","//").split("");
+        chars_anwser_correct = anwser_correct.split("");
+        chars_anwser = anwser.split("");
     }
 
 
@@ -106,6 +121,8 @@ function SubmitLongAnwser(anwser, isMorse)
         {
             target = stats.incorrect;
         }
+        
+        if(!stats.list.includes(ch)) stats.list.push(ch);
 
         if(target[ch] == undefined)
         {
@@ -129,8 +146,6 @@ function IncrementIncorrect()
 }
 async function QuestionLoop(settings)
 {
-    // MakeMultipleAnwserQuiz();
-
     let valid = false;
     do{
         switch(Math.round(Math.random()*2))
@@ -153,8 +168,12 @@ async function QuestionLoop(settings)
     }while(!valid);
 
     has_anwsered = false;
+    let startTime = performance.now();
     
     await waitUntil(()=>{return has_anwsered});
+
+    stats.time.push(performance.now() - startTime);
+
     QuestionLoop(settings);
 }
 
@@ -195,6 +214,7 @@ function MakeMultipleAnwserQuiz_toMorse(settings)
     p_question.innerHTML = question;
 
     anwser_correct =  lt_textToMorse.get(question);
+    question_char = question;
 
     buttons.push(MakeAnwserButton(anwser_correct));
 
@@ -225,6 +245,7 @@ function MakeMultipleAnwserQuiz_toText(settings)
 
 
     anwser_correct =  lt_morseToText.get(question);
+    question_char = anwser_correct;
 
     buttons.push(MakeAnwserButton(anwser_correct));
 
@@ -254,10 +275,11 @@ function MakeMultipleAnwserQuiz_sound(settings)
     let buttons = new Array();
     let question = GetRandomMorse(settings["level"]);
 
-    button_question_sound.onclick = ()=>PlayMorse(question,"/","//",60);
+    button_question_sound.onclick = ()=>PlayMorse(question,"/","//",settings["play-speed"]);
 
 
     anwser_correct =  lt_morseToText.get(question);
+    question_char = anwser_correct;
 
     buttons.push(MakeAnwserButton(anwser_correct));
 
@@ -321,14 +343,20 @@ function MakeTypingQuiz_toMorse(settings)
 
     button_quiz_typing_submit.onclick = ()=>
     {
-        SubmitLongAnwser(input_quiz_typin.value,false);
+        SubmitLongAnwser(input_quiz_typin.value,true);
         SubmitAnwser(input_quiz_typin.value);
     }
 }
 
 function GetQuestion(settings){
     if(settings["mode"] == "char") return GetRandomChar(settings["level"]);
-    return data_questions[Math.floor(Math.random() * data_questions.length)];
+    
+    let text = "";
+    do{
+        text =data_questions[Math.floor(Math.random() * data_questions.length)]; 
+    }while(text.length <= settings["maxWordLength"])
+
+    return text;
 }
 
 function MakeTypingQuiz_toText(settings)
@@ -343,10 +371,9 @@ function MakeTypingQuiz_toText(settings)
 
     anwser_correct = MorseToText(question,"/","//");
 
-    console.log(anwser_correct);
     button_quiz_typing_submit.onclick = ()=>
     {
-        SubmitLongAnwser(input_quiz_typin.value,true);
+        SubmitLongAnwser(input_quiz_typin.value,false);
         SubmitAnwser(input_quiz_typin.value);
     }
 }
@@ -361,12 +388,17 @@ function MakeTypingQuiz_sound(settings)
     let question = TextToMorse(GetQuestion(settings),"/","//");
 
     anwser_correct = MorseToText(question,"/","//");
-
-    PlayMorse(question,"/","//",60)
-    button_question_sound.onclick = ()=>PlayMorse(question,"/","//",60);
+    
+    let playSpeed = settings["play-speed"];
+    PlayMorse(question,"/","//",playSpeed)
+    button_question_sound.onclick = ()=>
+    {
+        if(IsPlaying()) StopMorse();
+        else PlayMorse(question,"/","//",playSpeed);
+    }
     button_quiz_typing_submit.onclick = ()=>
     {
-        SubmitLongAnwser(input_quiz_typin.value,true);
+        SubmitLongAnwser(input_quiz_typin.value,false);
         SubmitAnwser(input_quiz_typin.value);
     }
 }
@@ -375,7 +407,11 @@ function MakeAnwserButton(anwser)
 {
     let button = document.createElement("button");
     button.innerHTML = anwser;
-    button.onclick = ()=> SubmitAnwser(anwser);
+    button.onclick = ()=>
+    {
+        RecordStat(question_char, anwser == anwser_correct);
+        SubmitAnwser(anwser);
+    };
 
     return button;
 }
@@ -388,34 +424,28 @@ async function LoadQuestionData(settings) {
         case("char"):
             return null;
         case("word"):
-            a = await fetch("resources/slova");
+            a = await fetch("/resources/slova.json");
             break;
         case("sentence"):
-            a = await fetch("resources/vety");
+            a = await fetch("/resources/vety.json");
             break;
     }
 
-    let data =  JSON.parse(await a.text());
-    return data;
+    return await a.json();
 }
 
 export async function Start(settings)
 {
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.add("hidden");
-
     div_typing_anwsers.classList.remove("typingAnwsers");
 
-    // level = in_settings_level.value; //PROC KSAKRU MALEJ level DĚLÁ PROBLÉMY??!
-    // ajo, vlastně se kvuli tomu nemohlo vybrat dost odpovědí, takže to neustale hledalo
-
     data_questions = await LoadQuestionData(settings);
-    console.log(settings)
+    stats = {correct:{}, incorrect:{},list:[], count:0, count_correct:0,time:[]};
     QuestionLoop(settings);
 }
 
 export function End()
 {
-    
+    DisplayStats(stats);
 }
-

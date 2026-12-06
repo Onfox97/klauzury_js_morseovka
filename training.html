@@ -45,6 +45,13 @@
                     <label for="quiz-difficulty">OBTÍŽNOST QUIZU</label>
                     <input type="number" value="3" name="quiz-difficulty" min="1" id="settings-quiz-difficulty">
                 </div>
+                <div class="options settings-listening">
+                    <input id="input-slider-playSpeed" type="range" min="40" max="280" value="60">
+                    <input id="input-number-playSpeed" type="number" min="40" value="60">
+                </div>
+                <div class="options settings-typing-long">
+                    <input id="input-number-maxWordLength" type="number" min="0" max="999" value="999">
+                </div>
                 <div class="options">
                     
                     <button id="button-start">START</button>
@@ -81,9 +88,13 @@
 
             <div id="div-stats" class="hidden">
                 <h1>STATS</h1>
-                <div><p>správně</p><p>/</p><p>kolika</p></div>
-                <canvas id="canvas_stats"></canvas>
-                <button>back</button>
+
+                <div id="stats-ruff"><p id="stats-correct">správně</p><p>/</p><p id="stats-total">kolika</p></div>
+                <p id="stats-time">time</p>
+                <div id="div-chart">
+                </div>
+
+                <button id="button-stats-goBack">back</button>
             </div>
         </main>
     </div>

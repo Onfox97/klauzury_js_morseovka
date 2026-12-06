@@ -1,4 +1,4 @@
-import { PlayMorse } from "./morseToSound.js";
+import { IsPlaying, PlayMorse, StopMorse } from "./morseToSound.js";
 import { MorseToText, TextToMorse } from "./morseTranslator.js";
 
 const inputField_translator = document.getElementById("translate-input");
@@ -8,6 +8,8 @@ const button_playMorse = document.getElementById("button-playMorse");
 
 const input_setting_letterSeparator = document.getElementById("input-setting-letterSeparator");
 const input_setting_wordSeparator = document.getElementById("input-setting-wordSeparator");
+const input_number_playSpeed = document.getElementById("input-number-playSpeed");
+const input_slider_playSpeed = document.getElementById("input-range-playSpeed");
 
 let morse_wordSeparator = "//";
 let morse_letterSeparator = "/";
@@ -24,6 +26,15 @@ input_setting_wordSeparator.addEventListener("input",()=>Translate());
 
 let mode = false; //0 = T->M; 1 = M->T
 
+input_slider_playSpeed.onchange = ()=>
+{
+    input_number_playSpeed.value = input_slider_playSpeed.value;
+}
+input_number_playSpeed.onchange = ()=>
+{
+    input_slider_playSpeed.value = input_number_playSpeed.value;
+}
+
 function TogleModes(){
     mode = !mode;
     inputField_translator.value = outputField_translator.innerHTML;
@@ -33,6 +44,13 @@ function TogleModes(){
 function PlayMorseAudio(){
     if(mode) return; //když je v outputu text, nepokračuj
 
+    //zastaveni
+    if(IsPlaying())
+    {
+        StopMorse();
+        return;
+    }
+
     morse_wordSeparator = input_setting_wordSeparator.value;
     morse_letterSeparator = input_setting_letterSeparator.value;
 
@@ -40,7 +58,7 @@ function PlayMorseAudio(){
         outputField_translator.innerHTML,
         morse_letterSeparator,
         morse_wordSeparator,
-        60
+        input_number_playSpeed.value
     );
 }
 
