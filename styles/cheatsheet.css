@@ -1,0 +1,93 @@
+/* při velkém počtu prvků nesmí být obsah centrovaný (přetéká nahoru) */
+main{
+    justify-content: flex-start;
+    min-height: 0;
+}
+
+#sheet-content{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(100%, 40rem);
+
+    /* seznam se posouvá uvnitř vlastního boxu */
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 65dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+#sheet-content > div{ flex-shrink: 0; }
+#sheet-content > div{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
+    background: rgb(255 255 255 / 0.08);
+    border-radius: var(--radius);
+}
+#sheet-content > div p{ flex: 1 1 6rem; overflow-wrap: anywhere; }
+#sheet-content > div p:nth-child(2){ font-family: ui-monospace, Consolas, monospace; }
+
+#sort-alphabet,
+#sort-byMorse{ margin-right: 0.25rem; }
+
+.setting-playSpeed{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    width: min(100%, 40rem);
+}
+.setting-playSpeed input[type="range"]{ flex: 1 1 10rem; }
+.setting-playSpeed input[type="number"]{ width: 6rem; }#sheet-content{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(100%, 40rem);
+}
+#sheet-content > div{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
+    background: rgb(255 255 255 / 0.08);
+    border-radius: var(--radius);
+}
+#sheet-content > div p{ flex: 1 1 6rem; overflow-wrap: anywhere; }
+#sheet-content > div p:nth-child(2){ font-family: ui-monospace, Consolas, monospace; }
+
+#sort-alphabet,
+#sort-byMorse{ margin-right: 0.25rem; }
+
+.setting-playSpeed{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    width: min(100%, 40rem);
+}
+.setting-playSpeed input[type="range"]{ flex: 1 1 10rem; }
+.setting-playSpeed input[type="number"]{ width: 6rem; }#sheet-content{
+    display: flex;
+    flex-direction: column;
+
+    display: 100%;
+}
+#sheet-content>div{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+.div-buttons-sort{
+    display: flex;
+    flex-direction: row;
+}

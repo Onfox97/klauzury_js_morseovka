@@ -1,28 +1,46 @@
-.translator-block{
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-    
-}
-.translator-block input{
-    width: 100%;
-}
-.translator-block button{
-    width: fit-content;
-}
-.translator-block p{
-    width: 100%;    
-    background-color: white;
-    min-height: 2ch;
-}
 .translator{
     display: flex;
     flex-direction: row;
+    align-items: flex-start;
+    gap: var(--gap);
     width: 100%;
 }
-.translator-controlls{
+
+.translator-block{
+    flex: 2 1 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+.translator-block input{ width: 100%; }
+.translator-block button{ width: fit-content; }
+.translator-block svg{ flex-shrink: 0; cursor: pointer; }
+.translator-block p{
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--color_surface);
+    color: var(--color_ink);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+
+.translator-controlls{
+    flex: 1 1 0;
+    min-width: 12rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.translator-controlls input[type="text"]{ width: 100%; }
+.setting-playSpeed{ display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.setting-playSpeed input[type="range"]{ flex: 1 1 8rem; }
+.setting-playSpeed input[type="number"]{ width: 5rem; }
+
+@media (max-width: 700px){
+    .translator{ flex-direction: column; align-items: stretch; }
+    .translator-controlls{ min-width: 0; }
 }

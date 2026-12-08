@@ -348,15 +348,13 @@ function MakeTypingQuiz_toMorse(settings)
     }
 }
 
+//vrátí náhodnou otázku
 function GetQuestion(settings){
     if(settings["mode"] == "char") return GetRandomChar(settings["level"]);
-    
-    let text = "";
-    do{
-        text =data_questions[Math.floor(Math.random() * data_questions.length)]; 
-    }while(text.length <= settings["maxWordLength"])
 
-    return text;
+    //vyfiltruje otázky dle délky
+
+    return data_questions[Math.floor(Math.random() * data_questions.length)];
 }
 
 function MakeTypingQuiz_toText(settings)
@@ -380,15 +378,18 @@ function MakeTypingQuiz_toText(settings)
 
 function MakeTypingQuiz_sound(settings)
 {
+    //zobrazit srávné gui
     button_question_sound.classList.remove("hidden");
     p_question.classList.add("hidden");
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.remove("hidden");
 
+    //získání otázky a odpovědi
     let question = TextToMorse(GetQuestion(settings),"/","//");
 
     anwser_correct = MorseToText(question,"/","//");
     
+    //tlačítko na přehrání zvuku
     let playSpeed = settings["play-speed"];
     PlayMorse(question,"/","//",playSpeed)
     button_question_sound.onclick = ()=>
@@ -396,6 +397,8 @@ function MakeTypingQuiz_sound(settings)
         if(IsPlaying()) StopMorse();
         else PlayMorse(question,"/","//",playSpeed);
     }
+
+    //tlačítko na odpověď
     button_quiz_typing_submit.onclick = ()=>
     {
         SubmitLongAnwser(input_quiz_typin.value,false);
@@ -417,21 +420,31 @@ function MakeAnwserButton(anwser)
 }
 
 async function LoadQuestionData(settings) {
-    let a;
-    
-    switch(settings["mode"])
-    {
-        case("char"):
+    let url;
+
+    switch (settings["mode"]) {
+        case "char":
             return null;
-        case("word"):
-            a = await fetch("/resources/slova.json");
+        case "word":
+            url = "resources/slova.json";
             break;
-        case("sentence"):
-            a = await fetch("/resources/vety.json");
+        case "sentence":
+            url = "resources/vety.json";
             break;
+        default:
+            throw new Error("Neznámý režim: " + settings["mode"]);
     }
 
-    return await a.json();
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error("Načtení selhalo: " + response.status);
+    }
+
+    let data = await response.json();
+    //odfiltrujem data podle počtu znaků
+    let data_filtered = data.filter(t => t.length <= settings["maxWordLength"]);
+   
+    return data_filtered;
 }
 
 export async function Start(settings)
@@ -440,7 +453,17 @@ export async function Start(settings)
     div_typing_anwsers.classList.add("hidden");
     div_typing_anwsers.classList.remove("typingAnwsers");
 
-    data_questions = await LoadQuestionData(settings);
+    anwser_correct = 0;
+    anwsers_incorrect = 0;
+
+    data_questions = await LoadQuestionData(settings)
+
+    if(data_questions!= null && data_questions.length == 0)
+    {
+        End();
+        return;
+    }
+
     stats = {correct:{}, incorrect:{},list:[], count:0, count_correct:0,time:[]};
     QuestionLoop(settings);
 }

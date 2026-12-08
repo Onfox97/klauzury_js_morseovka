@@ -85,7 +85,7 @@ async function PlaySign(sign, timing, token)
         sound.play();
         await Wait(sign == "." ? timing.DOT : timing.DASH);
 
-        // pokud se mezitím zastavilo, nesmíme pustit/pauznout zvuk nové relace
+        //zastavení
         if (token !== playToken) return;
         sound.pause();
     }

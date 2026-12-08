@@ -1,0 +1,111 @@
+<!DOCTYPE html> <html lang="en"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/training.css">
+</head>
+<body>
+    <header><h1>Trénink</h1></header>
+    
+
+    <div>
+        <nav>
+            <a href="main.html">trénink</a>
+            <a href="cheetsheet.html">cheatsheet</a>
+            <a href="translator.html">překladač</a>
+        </nav>
+        
+        <main>
+            <script src="scripts/trainingSetup.js" type="module" async defer></script>
+
+            <div id="div-settings">
+                <div class="options setting-mode">
+                    <button id="button-mode-char" class="button toggle">Znaky</button>
+                    <button id="button-mode-word" class="button toggle">Slova</button>
+                    <button id="button-mode-sentence" class="button toggle">Věty</button>
+                </div>
+
+                <div id="div-settings-rest" class="hidden">
+                    <div class="options settings-char">
+                        <button type="button" class="toggle" id="settings-type-quiz" aria-pressed="false">quiz</button>
+                        <button type="button" class="toggle" id="settings-type-typing" aria-pressed="false">psaní</button>
+                    </div>
+                    <div class="options">
+                        <button type="button" class="toggle" id="settings-listening" aria-pressed="false">poslech</button>
+                        <button type="button" class="toggle" id="settings-toMorse" aria-pressed="false">do morzeovky</button>
+                        <button type="button" class="toggle" id="settings-toText" aria-pressed="false">do textu</button>
+                    </div>
+                    <div class="options settings-char">
+                        <div>
+                            <label for="level">počet znaků</label>
+                            <input type="number" value="1" name="level" min="1" id="settings-level">
+                        </div>
+                        <div class="settings-quiz hidden">
+                            <label for="quiz-difficulty">počet odpovědí</label>
+                            <input type="number" value="3" name="quiz-difficulty" min="1" id="settings-quiz-difficulty">
+                        </div>
+                        
+                    </div>
+                    <div class="options settings-listening hidden">
+                        <p>rychlost přehrávání</p>
+                       <div>
+                            <input id="input-slider-playSpeed" type="range" min="40" max="280" value="60">
+                            <input id="input-number-playSpeed" type="number" min="40" value="60">
+                       </div>
+                    </div>
+                    <div class="options settings-typing-long">
+                        <input id="input-number-maxWordLength" type="number" min="0" max="999" value="999">
+                    </div>
+                    <div class="options">
+                        
+                        <button id="button-start">START</button>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div id="div-training" class="hidden">
+                <div class="div-score">
+                    <p id="p-correctAnwsers">0</p>
+                    <p>-</p>
+                    <p id="p-incorrectAnwsers">0</p>
+                </div>
+                
+                <div>
+                    <p id="p-question">A</p>
+                    <button id="button-question-sound">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" data-attribution="cc0-icons" viewBox="0 0 24 24"><path d="m4.5 2 15 10-15 10V2Z"/></svg>
+                    </button>
+                    <div id="div-quiz-anwsers"></div>
+
+                    <div id="div-quiz-typingAnwsers" class="hidden typingAnwsers">
+                        <input type="text" id="input-quiz-typingAnwser">
+                        <div id="div-input-typing-morse" class="hidden options">
+                            <button id="input-typing-dot">.</button>
+                            <button id="input-typing-dash">-</button>
+                            <button id="input-typing-slash">/</button>
+                            <button id="input-typing-del">del</button>
+                        </div>
+                        <button id="button-quiz-typing-submitAnwser">kontrola</button>
+                    </div>
+                </div>
+
+                <button id="button-end">konec</button>
+            </div>
+
+            <div id="div-stats" class="hidden">
+                <h1>STATS</h1>
+
+                <div id="stats-ruff"><p id="stats-correct">správně</p><p>/</p><p id="stats-total">kolika</p></div>
+                <p id="stats-time">time</p>
+                <div id="div-chart">
+                </div>
+
+                <button id="button-stats-goBack">back</button>
+            </div>
+        </main>
+    </div>
+    
+</body>
+</html>

@@ -16,6 +16,7 @@ export function TextToMorse(textToTranslate,morse_letterSeparator,morse_wordSepa
     
     return translatedText;
 }
+
 function TextWordsToMorse(word,morse_letterSeparator){
     let letters = word.split("");
     

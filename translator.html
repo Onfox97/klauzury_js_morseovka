@@ -4,15 +4,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/training.css">
+    <link rel="stylesheet" href="styles/translator.css">
 </head>
 <body>
-    <header><h1>AAAAAA</h1></header>
+    <header><h1>Překladač</h1></header>
     
 
     <div>
         <nav>
-            <a href="training.html">trénink</a>
+            <a href="main.html">trénink</a>
             <a href="cheetsheet.html">cheatsheet</a>
             <a href="translator.html">překladač</a>
         </nav>
@@ -22,15 +22,25 @@
             <div class="content-block , translator-block">
                 <input type="text" id="translate-input">
                 <svg id="button-switchMode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M8,13V5.82L5.43,8.4L4,7L9,2l5,5L12.58,8.4L10,5.82V13H8Zm7,9l-5-5l1.43-1.4L14,18.18V11h2v7.18l2.57-2.58L20,17l-5,5Z"/></svg>
-                <p id="translate-output">Translated Text</p>
-                <button id="button-playMorse">play morse</button>
+                <p id="translate-output">přeložený text</p>
+                <button id="button-playMorse">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" data-attribution="cc0-icons" viewBox="0 0 24 24">
+                    <path d="m4.5 2 15 10-15 10V2Z"/>
+                    </svg>
+                </button>
             </div>
             <div class="translator-controlls">
                 <button id="button-clear">clear</button>
-                <input type="number" id="input-number-playSpeed">
-                <input type="range" id="input-range-playSpeed">
-                <input type="text" id="input-setting-letterSeparator">
-                <input type="text" id="input-setting-wordSeparator">
+                <div class="setting-playSpeed">
+                    <p>rychlost přehrávání</p>
+                    <input type="number" id="input-number-playSpeed" min="40" max="280" value="60">
+                    <input type="range" id="input-range-playSpeed" min="40" value="60">
+                </div>
+                <div>
+                    <input type="text" id="input-setting-letterSeparator">
+                    <input type="text" id="input-setting-wordSeparator">
+                </div>
+                
             </div>
         </div>
         

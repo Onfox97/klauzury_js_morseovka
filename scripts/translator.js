@@ -67,7 +67,9 @@ function Translate(){
     morse_letterSeparator = input_setting_letterSeparator.value;
 
     let textToTranslate = inputField_translator.value;
+    
 
 
     outputField_translator.innerHTML = mode?MorseToText(textToTranslate,morse_letterSeparator,morse_wordSeparator):TextToMorse(textToTranslate,morse_letterSeparator,morse_wordSeparator);
+    if(outputField_translator.innerHTML == "") outputField_translator.innerHTML = "přeložený text";
 }

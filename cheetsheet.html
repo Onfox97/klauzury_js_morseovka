@@ -4,21 +4,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/training.css">
+    <link rel="stylesheet" href="styles/cheatsheet.css">
 </head>
 <body>
-    <header><h1>AAAAAA</h1></header>
+    <header><h1>Cheatsheet</h1></header>
     
 
     <div>
         <nav>
-            <a href="training.html">trénink</a>
+            <a href="main.html">trénink</a>
             <a href="cheetsheet.html">cheatsheet</a>
             <a href="translator.html">překladač</a>
         </nav>
         
         <main>
+            <div class="div-buttons-sort">
+                <p>setřídit :</p>
+                <button id="sort-alphabet">ABC</button>
+                <button id="sort-byMorse">./-</button id="sort_morse">
+            </div>
             
+            <div id="sheet-content">
+                <div><p>hodnota 1</p><p>hodnota 2</p><button>spusti funkci PlayMorse(hodnota 2)</button></div>
+            </div>
+
+            <div class="setting-playSpeed">
+                <p>rychlost přehrávání</p>
+                <input id="input-slider-playSpeed" type="range" min="40" max="280" value="60">
+                <input id="input-number-playSpeed" type="number" min="40" value="60">
+            </div>
+
+            <script src="scripts/cheatSheet.js" async defer type="module"></script>
         </main>
     </div>
     
