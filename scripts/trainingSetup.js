@@ -150,7 +150,8 @@ function Start()
         "form-quiz" : _mode=="char" ? IsOn(in_settings_type_quiz) : false,
         "form-typing" : _mode=="char" ? IsOn(in_settings_type_typing) : true,
         "play-speed" : input_number_playSpeed.value,
-        "maxWordLength" : input_maxWordLength.value
+        "maxWordLength" : input_maxWordLength.value,
+        "difficulty" : in_settings_quiz_dificulty.value
     }
 
     //check jestli můžeme začít

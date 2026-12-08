@@ -32,8 +32,6 @@ document.getElementById("input-typing-del").onclick = ()=>
     input_quiz_typin.value = input_quiz_typin.value.slice(0,-1);
 }
 
-let quizDifficulty = 3;
-
 let anwsers_correct = 0;
 let anwsers_incorrect = 0;
 
@@ -45,8 +43,7 @@ let data_questions;
 let question_char;
 
 let stats ;
-
-
+let currentQuizToken = 0;
 
 async function waitUntil(condition) {
   return new Promise((resolve) => { const interval = setInterval(() => {
@@ -144,7 +141,7 @@ function IncrementIncorrect()
     anwsers_incorrect++;
     p_incorrectAnwsers.innerHTML = anwsers_incorrect;
 }
-async function QuestionLoop(settings)
+async function QuestionLoop(settings, token)
 {
     let valid = false;
     do{
@@ -170,11 +167,13 @@ async function QuestionLoop(settings)
     has_anwsered = false;
     let startTime = performance.now();
     
-    await waitUntil(()=>{return has_anwsered});
+    await waitUntil(()=>{return has_anwsered || currentQuizToken != token});
 
+    if(currentQuizToken != token) return;
+    
     stats.time.push(performance.now() - startTime);
 
-    QuestionLoop(settings);
+    QuestionLoop(settings, token);
 }
 
 function MakeMultipleAnwserQuiz(settings)
@@ -218,7 +217,7 @@ function MakeMultipleAnwserQuiz_toMorse(settings)
 
     buttons.push(MakeAnwserButton(anwser_correct));
 
-    for(let i = 0; i < quizDifficulty-1;i++)
+    for(let i = 0; i < settings["difficulty"]-1;i++)
     {
         buttons.push(MakeAnwserButton(GetRandomMorse(settings["level"])));
     }
@@ -249,7 +248,7 @@ function MakeMultipleAnwserQuiz_toText(settings)
 
     buttons.push(MakeAnwserButton(anwser_correct));
 
-    for(let i = 0; i < quizDifficulty-1;i++)
+    for(let i = 0; i < settings["difficulty"]-1;i++)
     {
         buttons.push(MakeAnwserButton(GetRandomChar(settings["level"])));
     }
@@ -283,7 +282,7 @@ function MakeMultipleAnwserQuiz_sound(settings)
 
     buttons.push(MakeAnwserButton(anwser_correct));
 
-    for(let i = 0; i < quizDifficulty-1;i++)
+    for(let i = 0; i < settings["difficulty"]-1;i++)
     {
         buttons.push(MakeAnwserButton(GetRandomChar(settings["level"])));
     }
@@ -323,8 +322,6 @@ function MakeTypingQuiz(settings)
                 break;
         }
     }while(made)
-
-    
 }
 
 function MakeTypingQuiz_toMorse(settings)
@@ -453,8 +450,12 @@ export async function Start(settings)
     div_typing_anwsers.classList.add("hidden");
     div_typing_anwsers.classList.remove("typingAnwsers");
 
-    anwser_correct = 0;
+    anwsers_correct = 0;
     anwsers_incorrect = 0;
+
+
+    p_correctAnwsers.innerHTML = anwsers_correct;
+    p_incorrectAnwsers.innerHTML = anwsers_incorrect;
 
     data_questions = await LoadQuestionData(settings)
 
@@ -464,8 +465,9 @@ export async function Start(settings)
         return;
     }
 
+    currentQuizToken++;
     stats = {correct:{}, incorrect:{},list:[], count:0, count_correct:0,time:[]};
-    QuestionLoop(settings);
+    QuestionLoop(settings, currentQuizToken);
 }
 
 export function End()

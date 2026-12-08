@@ -25,6 +25,7 @@ export function DisplayStats(stats)
 
     //vyplní graf
     stats.list.forEach(element => {
+
         let count_correct = stats.correct[element];
         let count_incorrect = stats.incorrect[element];
         CreateStatLine(

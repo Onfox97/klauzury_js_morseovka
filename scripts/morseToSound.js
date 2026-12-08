@@ -10,8 +10,10 @@ export function IsPlaying()
 export function StopMorse()
 {
     playToken++;
+
     sound.pause();
     sound.currentTime = 0;
+
     _isPlaying = false;
 }
 
@@ -52,6 +54,7 @@ async function PlayWords(words, morse_letterSeparator, timing, token)
 
 async function PlayLetters(letters, timing, token)
 {
+    console.log(letters);
     for (let i = 0; i < letters.length; i++)
     {
         if (token !== playToken) return;
@@ -87,11 +90,13 @@ async function PlaySign(sign, timing, token)
 
         //zastavení
         if (token !== playToken) return;
+
         sound.pause();
+        sound.currentTime = 0;
     }
 }
 
-function Wait(ms)
+async function Wait(ms)
 {
-    return new Promise(resolve => setTimeout(resolve, ms) );
+    return new Promise(resolve => setTimeout(resolve, ms));
 }

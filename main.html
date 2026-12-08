@@ -1,7 +1,7 @@
-<!DOCTYPE html> <html lang="en"> <head>
+<!DOCTYPE html> <html lang="cz"> <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Trénink morseovky</title>
     <link rel="stylesheet" href="styles/style.css">
     <link rel="stylesheet" href="styles/training.css">
 </head>
@@ -12,7 +12,7 @@
     <div>
         <nav>
             <a href="main.html">trénink</a>
-            <a href="cheetsheet.html">cheatsheet</a>
+            <a href="cheetsheet.html">tahák</a>
             <a href="translator.html">překladač</a>
         </nav>
         
@@ -33,15 +33,15 @@
                     </div>
                     <div class="options">
                         <button type="button" class="toggle" id="settings-listening" aria-pressed="false">poslech</button>
-                        <button type="button" class="toggle" id="settings-toMorse" aria-pressed="false">do morzeovky</button>
-                        <button type="button" class="toggle" id="settings-toText" aria-pressed="false">do textu</button>
+                        <button type="button" class="toggle" id="settings-toMorse" aria-pressed="false">Text=>Morse</button>
+                        <button type="button" class="toggle" id="settings-toText" aria-pressed="false">Mors=>Text</button>
                     </div>
-                    <div class="options settings-char">
-                        <div>
+                    <div class="settings-char">
+                        <div class="options">
                             <label for="level">počet znaků</label>
                             <input type="number" value="1" name="level" min="1" id="settings-level">
                         </div>
-                        <div class="settings-quiz hidden">
+                        <div class="options settings-quiz hidden">
                             <label for="quiz-difficulty">počet odpovědí</label>
                             <input type="number" value="3" name="quiz-difficulty" min="1" id="settings-quiz-difficulty">
                         </div>
@@ -49,12 +49,13 @@
                     </div>
                     <div class="options settings-listening hidden">
                         <p>rychlost přehrávání</p>
-                       <div>
+                       <div class="options">
                             <input id="input-slider-playSpeed" type="range" min="40" max="280" value="60">
                             <input id="input-number-playSpeed" type="number" min="40" value="60">
                        </div>
                     </div>
                     <div class="options settings-typing-long">
+                        <p>max. počet znaků</p>
                         <input id="input-number-maxWordLength" type="number" min="0" max="999" value="999">
                     </div>
                     <div class="options">
