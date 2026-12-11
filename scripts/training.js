@@ -32,6 +32,25 @@ document.getElementById("input-typing-del").onclick = ()=>
     input_quiz_typin.value = input_quiz_typin.value.slice(0,-1);
 }
 
+document.addEventListener("keydown", (event)=>
+{
+    switch(event.key)
+    {
+        case("."):
+            input_quiz_typin.value += ".";
+            break;
+        case("-"):
+            input_quiz_typin.value += "-";
+            break;
+        case("/"):
+            input_quiz_typin.value += "/";
+            break;
+        case("Backspace"):
+            input_quiz_typin.value = input_quiz_typin.value.slice(0,-1);
+        break;
+    }
+});
+
 let anwsers_correct = 0;
 let anwsers_incorrect = 0;
 
@@ -46,13 +65,14 @@ let stats ;
 let currentQuizToken = 0;
 
 async function waitUntil(condition) {
-  return new Promise((resolve) => { const interval = setInterval(() => {
-      if (condition()) {
-        clearInterval(interval);
-        resolve();
-      }
-    }, 100); 
-  });
+    return new Promise((resolve) => { const interval = setInterval(() => {
+        if (condition()) 
+            {
+            clearInterval(interval);
+            resolve();
+            }
+        }, 100); 
+    });
 }
 
 function RecordStat(ch, isCorrect)
@@ -129,7 +149,6 @@ function SubmitLongAnwser(anwser, isMorse)
         stats.count++;
     }
 
-    console.log(stats)
 }
 function IncrementCorrect()
 {
@@ -336,7 +355,11 @@ function MakeTypingQuiz_toMorse(settings)
     let question = GetQuestion(settings);
     p_question.innerHTML = question;
 
-    anwser_correct =TextToMorse(question,"/","//");
+    anwser_correct =TextToMorse(
+        question,
+        "/",
+        "//"
+    );
 
     button_quiz_typing_submit.onclick = ()=>
     {
@@ -361,10 +384,18 @@ function MakeTypingQuiz_toText(settings)
     div_quiz_amwsers.classList.add("hidden");
     div_typing_anwsers.classList.remove("hidden");
 
-    let question = TextToMorse(GetQuestion(settings),"/","//");
+    let question = TextToMorse(
+        GetQuestion(settings),
+        "/",
+        "//"
+    );
     p_question.innerHTML = question;
 
-    anwser_correct = MorseToText(question,"/","//");
+    anwser_correct = MorseToText(
+        question,
+        "/",
+        "//"
+    );
 
     button_quiz_typing_submit.onclick = ()=>
     {
@@ -382,13 +413,27 @@ function MakeTypingQuiz_sound(settings)
     div_typing_anwsers.classList.remove("hidden");
 
     //získání otázky a odpovědi
-    let question = TextToMorse(GetQuestion(settings),"/","//");
+    let question = TextToMorse(
+        GetQuestion(settings),
+        "/",
+        "//"
+    );
 
-    anwser_correct = MorseToText(question,"/","//");
+    anwser_correct = MorseToText(
+        question,
+        "/",
+        "//"
+    );
     
     //tlačítko na přehrání zvuku
     let playSpeed = settings["play-speed"];
-    PlayMorse(question,"/","//",playSpeed)
+    PlayMorse(
+        question,
+        "/",
+        "//",
+        playSpeed
+    )
+
     button_question_sound.onclick = ()=>
     {
         if(IsPlaying()) StopMorse();
@@ -466,7 +511,15 @@ export async function Start(settings)
     }
 
     currentQuizToken++;
-    stats = {correct:{}, incorrect:{},list:[], count:0, count_correct:0,time:[]};
+    stats = {
+        correct:{},
+        incorrect:{},
+        list:[],
+        count:0,
+        count_correct:0,
+        time:[]
+    };
+    
     QuestionLoop(settings, currentQuizToken);
 }
 

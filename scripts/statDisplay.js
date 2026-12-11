@@ -12,16 +12,8 @@ export function DisplayStats(stats)
     p_correct.innerHTML = stats.count_correct;
     p_total.innerHTML = stats.count;
 
-    //pruměr času u příkladů
-    let time = 0;
-
-    for(let i = 0; i < stats.time.length;i++)
-    {
-        time += stats.time[i];
-    }
-    time /= stats.time.length*1000;
-
-    p_time.innerHTML = time;
+    let time = GetPrumer(stats);
+    p_time.innerHTML = time + "s";
 
     //vyplní graf
     stats.list.forEach(element => {
@@ -34,6 +26,21 @@ export function DisplayStats(stats)
             count_incorrect==undefined?0:count_incorrect
         );
     });
+}
+function GetPrumer(stats)
+{
+
+    //pruměr času u příkladů
+    let time = 0;
+
+    for(let i = 0; i < stats.time.length;i++)
+    {
+        time += stats.time[i];
+    }
+    time /= stats.time.length*1000;
+    time = Math.round(time*10)/10; //*10 aby zbylo 1 des číslo
+
+    return time;
 }
 function ClearDisplay()
 {

@@ -5,6 +5,7 @@ const inputField_translator = document.getElementById("translate-input");
 const outputField_translator = document.getElementById("translate-output");
 const button_switchMode = document.getElementById("button-switchMode");
 const button_playMorse = document.getElementById("button-playMorse");
+const button_clear = document.getElementById("button-clear");
 
 const input_setting_letterSeparator = document.getElementById("input-setting-letterSeparator");
 const input_setting_wordSeparator = document.getElementById("input-setting-wordSeparator");
@@ -19,6 +20,7 @@ input_setting_letterSeparator.value = morse_letterSeparator;
 
 button_switchMode.onclick = ()=> TogleModes();
 button_playMorse.addEventListener("pointerdown",()=>PlayMorseAudio());
+button_clear.onclick = () => Clear();
 
 inputField_translator.addEventListener("input",()=> Translate());
 input_setting_letterSeparator.addEventListener("input",()=>Translate());
@@ -61,6 +63,11 @@ function PlayMorseAudio(){
         input_number_playSpeed.value
     );
 }
+function Clear()
+{
+    inputField_translator.value = "";
+    Translate();
+}
 
 function Translate(){
     morse_wordSeparator = input_setting_wordSeparator.value;
@@ -68,8 +75,10 @@ function Translate(){
 
     let textToTranslate = inputField_translator.value;
     
+    //přeloží text a zobrazí podle módu a zobrazí ho
+    if(mode) outputField_translator.innerHTML = MorseToText(textToTranslate,morse_letterSeparator,morse_wordSeparator);
+    else outputField_translator.innerHTML = TextToMorse(textToTranslate,morse_letterSeparator,morse_wordSeparator);
 
-
-    outputField_translator.innerHTML = mode?MorseToText(textToTranslate,morse_letterSeparator,morse_wordSeparator):TextToMorse(textToTranslate,morse_letterSeparator,morse_wordSeparator);
+    //pokud je překlad prázdný
     if(outputField_translator.innerHTML == "") outputField_translator.innerHTML = "přeložený text";
 }

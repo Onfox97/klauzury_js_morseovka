@@ -22,6 +22,7 @@ export async function PlayMorse(morse, morse_letterSeparator, morse_wordSeparato
     StopMorse(); // zastaví případné běžící přehrávání
     const myToken = playToken;
 
+    //časování přehrávání
     const timing = {
         DOT: T,
         DASH: 3 * T,
@@ -33,7 +34,12 @@ export async function PlayMorse(morse, morse_letterSeparator, morse_wordSeparato
     _isPlaying = true;
 
     let words = morse.split(morse_wordSeparator);
-    await PlayWords(words, morse_letterSeparator, timing, myToken);
+    await PlayWords(
+        words,
+        morse_letterSeparator,
+        timing,
+        myToken
+    );
     
     _isPlaying = false;
 }
@@ -45,7 +51,11 @@ async function PlayWords(words, morse_letterSeparator, timing, token)
         if (token !== playToken) return;
 
         let letters = words[i].split(morse_letterSeparator);
-        await PlayLetters(letters, timing, token);
+        await PlayLetters(
+            letters, 
+            timing, 
+            token
+        );
 
         if (i < words.length - 1)
             await Wait(timing.GAP_WORD);
@@ -54,12 +64,15 @@ async function PlayWords(words, morse_letterSeparator, timing, token)
 
 async function PlayLetters(letters, timing, token)
 {
-    console.log(letters);
     for (let i = 0; i < letters.length; i++)
     {
         if (token !== playToken) return;
 
-        await PlayLetter(letters[i], timing, token);
+        await PlayLetter(
+            letters[i],
+            timing,
+            token
+        );
 
         if (i < letters.length - 1)
             await Wait(timing.GAP_LETTER);
@@ -72,7 +85,11 @@ async function PlayLetter(letter, timing, token)
     {
         if (token !== playToken) return;
 
-        await PlaySign(letter[i], timing, token);
+        await PlaySign(
+            letter[i],
+            timing,
+            token
+        );
 
         if (i < letter.length - 1)
             await Wait(timing.GAP_ELEMENT);
@@ -98,5 +115,7 @@ async function PlaySign(sign, timing, token)
 
 async function Wait(ms)
 {
-    return new Promise(resolve => setTimeout(resolve, ms));
+    return new Promise(
+        resolve => setTimeout(resolve, ms)
+    );
 }

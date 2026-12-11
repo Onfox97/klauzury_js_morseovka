@@ -2,12 +2,16 @@ import { lt_morseToText, lt_textToMorse } from "./lookupTable.js";
 
 
 export function TextToMorse(textToTranslate,morse_letterSeparator,morse_wordSeparator){
+
+    textToTranslate = textToTranslate.toLowerCase();
+    //rozdělení slov
     let words = textToTranslate.split(" ");
 
-    words = words.filter(function(word){return word != ""}); //odfiltruje prázdné slova
+    //odfiltrování prázdných slov
+    words = words.filter(function(word){return word != ""}); 
     
     let translatedText = "";
-
+    
     for(let i = 0; i < words.length ; i++){
         
         translatedText += TextWordsToMorse(words[i],morse_letterSeparator);
@@ -33,6 +37,7 @@ function TextWordsToMorse(word,morse_letterSeparator){
 }
 
 export function MorseToText(morseToTranslate,morse_letterSeparator,morse_wordSeparator){
+
     let words = morseToTranslate.split(morse_wordSeparator);
 
     let translatedText = "";

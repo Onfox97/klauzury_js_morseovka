@@ -81,14 +81,21 @@ in_settings_type_quiz.addEventListener("click", () =>
 
 //nastavení módu, zobrazení exkluzivního nastavení
 let _mode = null;
-button_mode_char.onclick = ()=>SetMode("char", button_mode_char);
-button_mode_word.onclick = ()=>SetMode("word", button_mode_word);
-button_mode_sentence.onclick = ()=>SetMode("sentence", button_mode_sentence);
+button_mode_char.onclick = ()=>
+{
+    SetMode("char", button_mode_char);
+}
+button_mode_word.onclick = ()=>
+{
+    SetMode("word", button_mode_word);
+}
+button_mode_sentence.onclick = ()=>
+{
+    SetMode("sentence", button_mode_sentence);
+}
 
 function SetMode(mode, button)
 {
-    // listener "toggle" se spustí dřív, takže aria-pressed už je přepnuté;
-    // pokud je tlačítko po kliknutí vypnuté, žádný mód není vybraný
     if(!IsOn(button)) mode = null;
 
     _mode = mode;
